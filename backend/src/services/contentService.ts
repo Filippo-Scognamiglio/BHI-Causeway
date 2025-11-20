@@ -1,0 +1,260 @@
+import { ContentFilter, Publication, IndustryPracticeArea, ContentDimension } from '../types/index.js';
+
+// Mock data - in production, this would come from a database or CMS
+// Content crawled from https://bcghendersoninstitute.com/
+const publications: Publication[] = [
+  // AI & Technology Publications
+  {
+    id: '1',
+    title: 'How Gen AI Could Transform Learning and Development',
+    authors: ['Sagar Goel', 'Shubhankar Sohoni', 'Lisa Krayer'],
+    date: '2025-09-23',
+    source: 'Harvard Business Review',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['ThoughtLeadership', 'CommercialDevelopment'],
+    practiceAreas: ['TechnologyMediaTelco', 'Consumer'],
+    summary: 'The integration of generative AI into corporate workflows is highlighting the critical importance of human skills such as problem framing, collaboration, and creativity.',
+    tags: ['AI', 'Learning', 'Development', 'GenAI', 'Technology'],
+  },
+  {
+    id: '2',
+    title: 'Where Will Tomorrow\'s AI Geniuses Go?',
+    authors: ['Nikolaus Lang', 'Leonid Zhukov', 'Etienne Cavin', 'Johann Harnoss'],
+    date: '2025-07-21',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'PublicSector'],
+    summary: 'Policy shifts could reshape the AI map—but talent, not tariffs, will have the greatest long-term impact.',
+    tags: ['AI', 'Talent', 'Policy', 'Geopolitics'],
+  },
+  {
+    id: '3',
+    title: 'How Every Employee Can Become an Innovator',
+    authors: ['Ulrich Pidun', 'Cornelia Ernst', 'Johann Harnoss', 'Jeffrey Sprong', 'Adam Job'],
+    date: '2025-09-09',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'Consumer', 'IndustrialGoods'],
+    summary: 'It\'s not just GenAI. Tools alone won\'t unleash innovation—companies must complement new technologies with robust systems to test and scale the best ideas.',
+    tags: ['Innovation', 'GenAI', 'Organization', 'Strategy'],
+  },
+  {
+    id: '4',
+    title: 'When AI Gets a Board Seat',
+    authors: ['Christian Stadler', 'Martin Reeves'],
+    date: '2025-03-12',
+    source: 'Harvard Business Review',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'FinancialInstitutions'],
+    summary: 'What makes AI a valuable member of the executive team is that it is different from humans. This disrupts and therefore broadens the considerations—in some cases, providing information quickly to move forward.',
+    tags: ['AI', 'Board', 'Strategy', 'Leadership'],
+  },
+  {
+    id: '5',
+    title: 'How CEOs Can Navigate the New Geopolitics of GenAI',
+    authors: ['Nikolaus Lang', 'Leonid Zhukov', 'David Zuluaga Martínez', 'Marc Gilbert', 'Meenal Pore', 'Etienne Cavin'],
+    date: '2024-12-09',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'PublicSector'],
+    summary: 'While the US and China have established early dominance in supplying this crucial technology, other competitors are emerging. Here\'s what leaders need to know.',
+    tags: ['AI', 'Geopolitics', 'Strategy', 'Leadership'],
+  },
+  // Economics & Macroeconomics Publications
+  {
+    id: '6',
+    title: 'How to Assess True Macroeconomic Risk',
+    authors: ['Philipp Carlsson-Szlezak', 'Paul Swartz'],
+    date: '2024-06-11',
+    source: 'Harvard Business Review',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'ThoughtLeadership'],
+    practiceAreas: ['FinancialInstitutions', 'PublicSector'],
+    summary: 'Understanding macroeconomic risk—the potential for negative or positive change, both cyclical and structural—is essential to responding to threats with rational optimism.',
+    tags: ['Economics', 'Risk', 'Strategy', 'Macroeconomics'],
+  },
+  {
+    id: '7',
+    title: 'What\'s Wrong With Economics',
+    authors: ['Philipp Carlsson-Szlezak', 'Paul Swartz'],
+    date: '2024-07-31',
+    source: 'Time Magazine',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['ThoughtLeadership', 'ClientInsight'],
+    practiceAreas: ['FinancialInstitutions', 'PublicSector'],
+    summary: 'The U.S. economy grew at a robust 2.8% in the second quarter, far faster than economists\' predictions of just 2%. The miss is reminiscent of a long losing streak for doomsaying about the U.S. economy.',
+    tags: ['Economics', 'Macroeconomics', 'Analysis'],
+  },
+  {
+    id: '8',
+    title: 'How Lower Deficits Can Again Drive More Growth',
+    authors: ['Philipp Carlsson-Szlezak', 'Paul Swartz'],
+    date: '2024-05-24',
+    source: 'The Hill',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'ThoughtLeadership'],
+    practiceAreas: ['FinancialInstitutions', 'PublicSector'],
+    summary: 'Washington\'s addiction to deficit spending is unlikely to change, no matter the electoral outcome in November. But in today\'s macroeconomic environment, fiscal consolidation can counterintuitively deliver more growth.',
+    tags: ['Economics', 'Fiscal Policy', 'Growth', 'Macroeconomics'],
+  },
+  {
+    id: '9',
+    title: 'After the Spike',
+    authors: ['Dean Spears', 'Michael Geruso'],
+    date: '2025-09-30',
+    source: 'BCG Henderson Institute',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['ThoughtLeadership', 'ClientInsight'],
+    practiceAreas: ['PublicSector', 'Consumer'],
+    summary: 'For decades, the prevailing worry was that the world was on a path to overpopulation. But all along during that conversation, birth rates were falling and now depopulation is the most likely future.',
+    tags: ['Demographics', 'Economics', 'Society'],
+  },
+  // Sustainability & Energy Publications
+  {
+    id: '10',
+    title: 'Corporate Sustainability Is in Crisis. What Should Companies Do Now?',
+    authors: ['Georg Kell', 'Martin Reeves', 'Helena Carmody Fox'],
+    date: '2025-04-22',
+    source: 'Harvard Business Review',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'ThoughtLeadership', 'CommercialDevelopment'],
+    practiceAreas: ['Energy', 'PublicSector', 'Consumer'],
+    summary: 'Corporate sustainability is currently facing setbacks, but countervailing forces may eventually drive a renewed focus—though not without a turbulent interim period.',
+    tags: ['Sustainability', 'ESG', 'Strategy', 'Corporate'],
+  },
+  {
+    id: '11',
+    title: 'The Hidden Dynamics of the Energy Transition',
+    authors: ['David Young', 'Laura Larkin', 'Marielle Remillard', 'Alexandre Harry', 'Dan Eichelsdoerfer', 'Mark Falinski', 'Juliana Sandford'],
+    date: '2024-01-11',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['Energy', 'PublicSector', 'IndustrialGoods'],
+    summary: 'The energy transition presents a massive and complex challenge, and it\'s moving too slowly. To accelerate progress, businesses and governments should adopt a systems approach.',
+    tags: ['Energy', 'Sustainability', 'Transition', 'Climate'],
+  },
+  {
+    id: '12',
+    title: 'Short-Term Solutions for Bending the Ammonia Emissions Curve',
+    authors: ['David Young', 'Marielle Remillard', 'Alexandre Harry'],
+    date: '2023-09-13',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['Energy', 'IndustrialGoods'],
+    summary: 'Renewable ammonia has long-term potential, but the industry can\'t wait. Ammonia producers and customers can take steps to become more sustainable, starting today.',
+    tags: ['Energy', 'Sustainability', 'Ammonia', 'Emissions'],
+  },
+  {
+    id: '13',
+    title: 'Preparing for an Uncertain Future with Climate Scenarios',
+    authors: ['David Young', 'Alan Iny', 'Marielle Remillard', 'Vedant Bahl'],
+    date: '2023-06-01',
+    source: 'BCG Henderson Institute',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['ThoughtLeadership', 'SeatAtTable'],
+    practiceAreas: ['Energy', 'PublicSector'],
+    summary: 'Stress-test your strategy and stretch your imagination.',
+    tags: ['Climate', 'Scenarios', 'Strategy', 'Risk'],
+  },
+  // Strategy & Ecosystems Publications
+  {
+    id: '14',
+    title: 'The Transformation Paradox: How to Grow When the Growing Gets Tough',
+    authors: ['Tuukka Seppä', 'Kristy Ellmer', 'Andreas Holmbom', 'Dominic C. Klemmer', 'Paul Catchlove', 'Martin Reeves', 'Ulrich Pidun', 'Gabe Bouslov', 'Adam Job'],
+    date: '2025-04-16',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['SeatAtTable', 'CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['Consumer', 'TechnologyMediaTelco', 'FinancialInstitutions'],
+    summary: 'Unlikely as it seems, businesses can not only thrive amid economic uncertainty—they can seize the opportunity to transform for sustained growth.',
+    tags: ['Transformation', 'Strategy', 'Growth', 'Resilience'],
+  },
+  {
+    id: '15',
+    title: 'Winning the Ecosystem Game',
+    authors: ['Michael G. Jacobides', 'Ulrich Pidun', 'Martin Reeves'],
+    date: '2023-06-21',
+    source: 'Developing Leaders Quarterly',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'Consumer'],
+    summary: 'Orchestrating companies collaboratively lead other companies in digital ecosystems but what does it take to lead orchestrating or participating companies? From our research on the factors which drive the strategic and operational success and failure of ecosystems, we propose the traits, mindsets, and behaviors required of ecosystem leaders.',
+    tags: ['Ecosystems', 'Strategy', 'Digital', 'Leadership'],
+  },
+  {
+    id: '16',
+    title: 'Do You Need a Business Ecosystem?',
+    authors: ['Ulrich Pidun', 'Martin Reeves', 'Maximilian Schüssler'],
+    date: '2019-10-07',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['ThoughtLeadership', 'CommercialDevelopment'],
+    practiceAreas: ['TechnologyMediaTelco', 'Consumer'],
+    summary: 'The hype suggests that you do, but business ecosystems are not always the right model for organizing the creation of a product or service. Learn what they are, what sets them apart, and their benefits and drawbacks.',
+    tags: ['Ecosystems', 'Strategy', 'Business Model'],
+  },
+  {
+    id: '17',
+    title: 'Setting the Rules of the Road',
+    authors: ['Ulrich Pidun', 'Martin Reeves', 'Niklas Knust'],
+    date: '2021-11-22',
+    source: 'MIT Sloan Management Review',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'Consumer'],
+    summary: 'Good governance is essential to the success of both ecosystem orchestrators and their partners. It is essential to put the right rules in place to orchestrate a platform that creates value for all participants - and helps manage risk.',
+    tags: ['Ecosystems', 'Governance', 'Strategy'],
+  },
+  {
+    id: '18',
+    title: 'The Strategic Benefits of Randomized Decision-Making',
+    authors: ['Martin Reeves', 'Mihnea Moldoveanu', 'Adam Job'],
+    date: '2023-09-26',
+    source: 'Harvard Business Review',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['ThoughtLeadership', 'SeatAtTable'],
+    practiceAreas: ['FinancialInstitutions', 'TechnologyMediaTelco'],
+    summary: 'Exploring how randomized decision-making can provide strategic benefits in uncertain environments.',
+    tags: ['Strategy', 'Decision-Making', 'Innovation'],
+  },
+  // Learning & Development Publications
+  {
+    id: '19',
+    title: 'Five Ways to Make the Most of Your Reskilling Investments',
+    authors: ['Sagar Goel', 'Shubhankar Sohoni', 'Orsolya Kovacs-Ondrejkovic', 'Sriramprasad Rangarajan', 'Allison Bailey'],
+    date: '2025-01-31',
+    source: 'BCG.com',
+    url: 'https://bcghendersoninstitute.com/',
+    dimensions: ['CommercialDevelopment', 'ThoughtLeadership'],
+    practiceAreas: ['TechnologyMediaTelco', 'Consumer', 'IndustrialGoods'],
+    summary: 'Reskilling is no longer an option. As the shelf life of a skill gets shorter and talent becomes scarce, companies must construct successful reskilling programs.',
+    tags: ['Reskilling', 'Talent', 'Learning', 'Development'],
+  },
+];
+
+export function getFilteredContent(filter: ContentFilter): Publication[] {
+  return publications.filter(pub => {
+    // Filter by practice area
+    if (filter.industryPracticeArea && !pub.practiceAreas.includes(filter.industryPracticeArea)) {
+      return false;
+    }
+    
+    // Filter by dimension
+    if (filter.dimension && !pub.dimensions.includes(filter.dimension)) {
+      return false;
+    }
+    
+    return true;
+  });
+}
+
+export function getAllPublications(): Publication[] {
+  return publications;
+}
+
